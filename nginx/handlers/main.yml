@@ -1,0 +1,12 @@
+---
+# handlers file for nginx
+- name: Verify Nginx configuration
+  command: nginx -t
+  become: true
+  notify: Reload Nginx if configuration is valid
+
+- name: Reload Nginx if configuration is valid
+  systemd:
+    name: nginx
+    state: reloaded
+  become: true
